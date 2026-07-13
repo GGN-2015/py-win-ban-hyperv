@@ -1,6 +1,6 @@
 [project]
 name = "py-win-ban-hyperv"
-version = "0.2.0"
+version = "0.2.1"
 description = "Used to disable Hyper-V virtualization on Windows systems"
 authors = [
     {name = "GGN_2015",email = "neko@jlulug.org"}

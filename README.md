@@ -28,6 +28,9 @@ python -m py_win_ban_hyperv
 
 # schedule a reboot for you after done (in 30s)
 python -m py_win_ban_hyperv --reboot
+
+# skip the confirmation prompt for non-interactive use
+python -m py_win_ban_hyperv --yes
 ```
 
 Restore Hyper-V and related virtualization security features:
@@ -38,6 +41,9 @@ python -m py_win_ban_hyperv --restore
 
 # schedule a reboot for you after done (in 30s)
 python -m py_win_ban_hyperv --restore --reboot
+
+# restore non-interactively and schedule a reboot
+python -m py_win_ban_hyperv --restore --reboot --yes
 ```
 
 ## Python API
@@ -54,9 +60,9 @@ then execute the bundled PowerShell scripts.
 
 ## How It Works
 
-The Python entry point is intentionally small. It asks for confirmation, parses
-`--restore` and `--reboot`, then launches one PowerShell script with elevated
-permissions:
+The Python entry point is intentionally small. It asks for confirmation unless
+`--yes` is passed, parses `--restore` and `--reboot`, then launches one
+PowerShell script with elevated permissions:
 
 - `ban_hyperv.ps1` disables the Windows hypervisor boot entry, VBS, HVCI,
   Credential Guard, Hyper-V, Virtual Machine Platform, Windows Hypervisor

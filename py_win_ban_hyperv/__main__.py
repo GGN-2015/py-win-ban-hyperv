@@ -10,7 +10,7 @@ def _confirm(action: str) -> bool:
     return yn_inp[0] == "y"
 
 
-def main():
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         description="Disable or restore Hyper-V virtualization on Windows systems."
     )
@@ -24,7 +24,12 @@ def main():
         action="store_true",
         help="schedule a reboot after the PowerShell script finishes",
     )
-    args = parser.parse_args()
+    parser.add_argument(
+        "--yes",
+        action="store_true",
+        help="skip the interactive confirmation prompt",
+    )
+    args = parser.parse_args(argv)
 
     if args.restore:
         action = "restore"
@@ -33,11 +38,12 @@ def main():
         action = "ban"
         runner = ban_hyper_v
 
-    if not _confirm(action):
+    if not args.yes and not _confirm(action):
         print("Operation Abort.")
         return
 
     runner(args.reboot)
 
 
-main()
+if __name__ == "__main__":
+    main()
